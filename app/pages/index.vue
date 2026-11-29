@@ -35,7 +35,7 @@ useHead(() => {
   const isEnglish = lang.value === 'en'
 
   return {
-    title: `${portfolioData.owner.name} — ${isEnglish ? portfolioData.brand.taglineEn : portfolioData.brand.tagline}`,
+    title: portfolioData.owner.name,
     meta: [
       {
         name: 'description',
