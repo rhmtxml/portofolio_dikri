@@ -8,6 +8,6 @@ export default defineNuxtConfig({
     pageTransition: { name: 'page', mode: 'out-in' }
   },
   nitro: {
-    preset: 'vercel-static'
+    static: true
   }
 })
