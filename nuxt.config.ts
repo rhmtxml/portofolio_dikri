@@ -7,7 +7,13 @@ export default defineNuxtConfig({
   app: {
     pageTransition: { name: 'page', mode: 'out-in' }
   },
+  build: {
+    transpile: ['lucide-vue-next', 'unhead']
+  },
   nitro: {
-    static: true
+    static: true,
+    externals: {
+      inline: ['unhead']
+    }
   }
 })
