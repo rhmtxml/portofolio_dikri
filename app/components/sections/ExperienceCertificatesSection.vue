@@ -52,8 +52,8 @@
             <!-- Bingkai Pratinjau Sertifikat -->
             <div class="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#2c3b3e]/70 bg-[#0b0e10]">
               <img
-                v-if="cert.image"
-                :src="cert.image"
+                v-if="getCertImage(cert, idx)"
+                :src="getCertImage(cert, idx)"
                 :alt="lang === 'en' && cert.titleEn ? cert.titleEn : cert.title"
                 loading="lazy"
                 class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
@@ -172,9 +172,9 @@
           </div>
 
           <div class="space-y-4 p-5">
-            <div v-if="activeCert.image" class="overflow-hidden rounded-2xl border border-[#2c3b3e]/70 bg-[#0b0e10]">
+            <div v-if="getCertImage(activeCert, activeIndex)" class="overflow-hidden rounded-2xl border border-[#2c3b3e]/70 bg-[#0b0e10]">
               <img
-                :src="activeCert.image"
+                :src="getCertImage(activeCert, activeIndex)"
                 :alt="lang === 'en' && activeCert.titleEn ? activeCert.titleEn : activeCert.title"
                 class="max-h-[340px] w-full object-contain mx-auto"
               />
@@ -247,6 +247,13 @@ const { lang, t } = useSitePreferences()
 
 const activeCert = ref<CertificateEntry | null>(null)
 const activeIndex = ref(0)
+
+// Gambar sertifikat pertama diarahkan ke CyberLabs secara default jika belum diisi di data
+const getCertImage = (cert: CertificateEntry, index: number) => {
+  if (cert.image) return cert.image
+  if (index === 0) return '/images/sertifikat-cyberlabs.jpg'
+  return ''
+}
 
 const openDetail = (cert: CertificateEntry, index: number) => {
   activeCert.value = cert

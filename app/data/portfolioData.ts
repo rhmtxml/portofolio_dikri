@@ -153,14 +153,20 @@ export const portfolioData = {
   ] as ExperienceEntry[],
   certificates: [
     {
-      id: 'cert-placeholder-1',
-      title: 'Placeholder Sertifikat / Prestasi (Siap Diisi)',
-      titleEn: 'Certificate / Achievement Placeholder (Ready to Fill)',
-      issuer: 'Penyelenggara / Sekolah / Lembaga',
-      issuerEn: 'Organizer / School / Institution',
-      year: '2026',
-      statusNote: 'Bagian ini siap diisi dengan sertifikat atau prestasi asli kamu.',
-      statusNoteEn: 'This section is ready to be filled with your actual certificates or achievements.'
+      id: 'cert-cyberlabs-pkl-2026',
+      title: 'Sertifikat Penyelesaian PKL — CyberLabs',
+      titleEn: 'Certificate of Completion — CyberLabs',
+      issuer: 'PT. Laskar Teknologi Mulia (CyberLabs)',
+      issuerEn: 'PT. Laskar Teknologi Mulia (CyberLabs)',
+      year: '30th June 2026',
+      credentialId: '1101/S-CYBERLABS/VI/2026',
+      image: '/images/sertifikat-cyberlabs.jpg',
+      statusNote: 'Diberikan kepada Dikri Nur Rohmat • Periode PKL: 02 April 2026 – 30 Juni 2026',
+      statusNoteEn: 'Presented to Dikri Nur Rohmat • Internship Period: 02nd April 2026 until 30th June 2026',
+      description:
+        'Penghargaan atas keberhasilan menjalankan praktik kerja lapangan (PKL) di PT. Laskar Teknologi Mulia (CyberLabs) antara 02 April 2026 hingga 30 Juni 2026.',
+      descriptionEn:
+        'In appreciation for successful work as an intern at PT. Laskar Teknologi Mulia (CyberLabs), conducted between 02nd April 2026 until 30th June 2026.'
     }
   ] as CertificateEntry[],
   skills: [
@@ -237,19 +243,29 @@ export const portfolioData = {
   ] as SkillEntry[],
   projects: [
     {
-      id: 'project-placeholder-1',
-      title: 'Placeholder Proyek (Siap Dikirim)',
-      titleEn: 'Project Placeholder (Ready to Fill)',
-      category: 'Web / App',
-      description: 'Siap diisi dengan proyek praktik, sekolah, atau karya yang akan kamu kirimkan.',
-      descriptionEn: 'Ready to be filled with school projects, practice apps, or personal works.',
-      stack: ['Akan diisi'],
-      stackEn: ['To be added'],
-      image: '/images/project-placeholder.svg',
+      id: 'tasty-food',
+      title: 'Tasty Food — Healthy Food Web App',
+      titleEn: 'Tasty Food — Healthy Food Web App',
+      category: 'Web App',
+      description:
+        'Aplikasi web bertema makanan sehat (Healthy Tasty Food) yang dilengkapi halaman Home, Tentang, Berita, Galeri, Kontak, serta autentikasi Login dan navigasi responsif.',
+      descriptionEn:
+        'Healthy food web application featuring Home, About, News, Gallery, Contact pages, login authentication, and responsive navigation.',
+      stack: ['Laravel', 'PHP', 'MySQL', 'Tailwind CSS'],
+      stackEn: ['Laravel', 'PHP', 'MySQL', 'Tailwind CSS'],
+      image: '/images/tasty-food.jpg',
       liveUrl: '',
-      repoUrl: 'https://github.com/rhmtxml',
-      highlights: ['Menunggu data proyek dari kamu'],
-      highlightsEn: ['Awaiting project details']
+      repoUrl: 'https://github.com/rhmtxml/tasty_food',
+      highlights: [
+        'Halaman landing sehat dengan navigasi Home, Tentang, Berita, Galeri, dan Kontak',
+        'Fitur autentikasi Login serta tata letak responsif untuk desktop dan mobile',
+        'Repositori kode lengkap di GitHub (rhmtxml/tasty_food)'
+      ],
+      highlightsEn: [
+        'Healthy landing page with Home, About, News, Gallery, and Contact sections',
+        'Login authentication flow and responsive layout across desktop and mobile',
+        'Full source code available on GitHub (rhmtxml/tasty_food)'
+      ]
     }
-  ] as ProjectEntry[]
+  ] as ProjectEntry[],
 }

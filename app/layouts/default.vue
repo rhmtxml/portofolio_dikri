@@ -112,7 +112,7 @@ const setupScrollAnimations = () => {
     })
   }, main)
 
-  main.querySelectorAll<HTMLElement>('.wm-motion-card').forEach((card, index) => {
+  main.querySelectorAll<HTMLElement>('.wm-motion-card:not([data-wm-motion-managed])').forEach((card, index) => {
     let entranceAnimation: ReturnType<typeof animate> | undefined
     let hoverAnimation: ReturnType<typeof animate> | undefined
     const stopObserving = inView(

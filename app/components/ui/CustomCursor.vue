@@ -7,7 +7,7 @@
     }"
     aria-hidden="true"
   >
-    <div class="w-5 h-5 rounded-full border border-[#45d6c6]/80 bg-[#19b9ac]/20 shadow-[0_0_14px_rgba(69,214,198,0.35)]" />
+    <div class="w-5 h-5 rounded-full border border-[#45d6c6]/80 bg-[#19b9ac]/20 shadow-[0_0_16px_rgba(69,214,198,0.55),0_0_34px_rgba(25,185,172,0.22)]" />
   </div>
 </template>
 
