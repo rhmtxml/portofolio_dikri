@@ -1,7 +1,7 @@
 <template>
   <div
     v-if="showNatureEffects"
-    class="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+    class="wm-ambient-layer pointer-events-none fixed inset-0 z-0 overflow-hidden"
     aria-hidden="true"
   >
     <div
