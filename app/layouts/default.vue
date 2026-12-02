@@ -40,7 +40,7 @@ gsap.registerPlugin(ScrollTrigger)
 const pageReady = ref(false)
 const lenisOptions = {
   anchors: true,
-  lerp: 0.16,
+  lerp: 0.1,
   smoothWheel: true
 }
 const { lang } = useSitePreferences()
@@ -66,8 +66,6 @@ const clearScrollAnimations = () => {
 const setupScrollAnimations = () => {
   const main = document.querySelector('main')
   if (!main) return
-
-  const isCoarsePointer = window.matchMedia('(hover: none), (pointer: coarse)').matches
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     main.querySelectorAll<HTMLElement>('.wm-motion-card').forEach((card) => {
@@ -97,12 +95,12 @@ const setupScrollAnimations = () => {
 
       gsap.fromTo(
         heading.querySelectorAll('.wm-title-word'),
-        { y: isCoarsePointer ? 6 : 12, opacity: 0 },
+        { y: 18, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: isCoarsePointer ? 0.28 : 0.42,
-          stagger: isCoarsePointer ? 0.025 : 0.045,
+          duration: 0.5,
+          stagger: 0.065,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: heading,
@@ -114,27 +112,47 @@ const setupScrollAnimations = () => {
     })
   }, main)
 
-  if (isCoarsePointer) {
-    ScrollTrigger.refresh()
-    return
-  }
-
   main.querySelectorAll<HTMLElement>('.wm-motion-card:not([data-wm-motion-managed])').forEach((card, index) => {
     let entranceAnimation: ReturnType<typeof animate> | undefined
+    let hoverAnimation: ReturnType<typeof animate> | undefined
     const stopObserving = inView(
       card,
       (element) => {
         entranceAnimation = animate(
           element,
-          { opacity: [0, 1], y: [8, 0] },
-          { duration: 0.36, delay: Math.min(index % 3, 2) * 0.035, ease: [0.22, 1, 0.36, 1] }
+          { opacity: [0, 1], filter: ['blur(6px)', 'blur(0px)'] },
+          { duration: 0.58, delay: Math.min(index % 4, 3) * 0.06, ease: [0.22, 1, 0.36, 1] }
         )
       },
       { amount: 0.12, margin: '0px 0px -24px 0px' }
     )
+    const onPointerEnter = (event: PointerEvent) => {
+      if (event.pointerType === 'touch') return
+      hoverAnimation?.stop()
+      hoverAnimation = animate(
+        card,
+        { boxShadow: '0 20px 42px -14px rgba(25, 185, 172, 0.42)', filter: 'saturate(1.08)' },
+        { duration: 0.22, ease: 'easeOut' }
+      )
+    }
+    const onPointerLeave = (event: PointerEvent) => {
+      if (event.pointerType === 'touch') return
+      hoverAnimation?.stop()
+      hoverAnimation = animate(
+        card,
+        { boxShadow: '0 0px 0px rgba(25, 185, 172, 0)', filter: 'saturate(1)' },
+        { duration: 0.22, ease: 'easeOut' }
+      )
+    }
+
+    card.addEventListener('pointerenter', onPointerEnter)
+    card.addEventListener('pointerleave', onPointerLeave)
     motionCleanup.push(() => {
       stopObserving()
       entranceAnimation?.stop()
+      hoverAnimation?.stop()
+      card.removeEventListener('pointerenter', onPointerEnter)
+      card.removeEventListener('pointerleave', onPointerLeave)
     })
   })
 

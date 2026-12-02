@@ -364,24 +364,47 @@ watch(
       }
     })
 
-    if (
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-      window.matchMedia('(hover: none), (pointer: coarse)').matches
-    ) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     document.querySelectorAll<HTMLElement>('#projects .wm-project-card').forEach((card, index) => {
       if (initializedProjectCards.has(card)) return
       initializedProjectCards.add(card)
       card.dataset.wmMotionManaged = 'true'
 
-      const entranceAnimation = animate(
+      let entranceAnimation: ReturnType<typeof animate> | undefined
+      let hoverAnimation: ReturnType<typeof animate> | undefined
+      entranceAnimation = animate(
         card,
-        { opacity: [0, 1], y: [8, 0] },
-        { duration: 0.28, delay: Math.min(index % 3, 2) * 0.025, ease: [0.22, 1, 0.36, 1] }
+        { opacity: [0, 1], filter: ['blur(6px)', 'blur(0px)'] },
+        { duration: 0.58, delay: Math.min(index % 4, 3) * 0.06, ease: [0.22, 1, 0.36, 1] }
       )
 
+      const onPointerEnter = (event: PointerEvent) => {
+        if (event.pointerType === 'touch') return
+        hoverAnimation?.stop()
+        hoverAnimation = animate(
+          card,
+          { boxShadow: '0 20px 42px -14px rgba(25, 185, 172, 0.42)', filter: 'saturate(1.08)' },
+          { duration: 0.22, ease: 'easeOut' }
+        )
+      }
+      const onPointerLeave = (event: PointerEvent) => {
+        if (event.pointerType === 'touch') return
+        hoverAnimation?.stop()
+        hoverAnimation = animate(
+          card,
+          { boxShadow: '0 0px 0px rgba(25, 185, 172, 0)', filter: 'saturate(1)' },
+          { duration: 0.22, ease: 'easeOut' }
+        )
+      }
+
+      card.addEventListener('pointerenter', onPointerEnter)
+      card.addEventListener('pointerleave', onPointerLeave)
       projectMotionCleanup.set(card, () => {
         entranceAnimation?.stop()
+        hoverAnimation?.stop()
+        card.removeEventListener('pointerenter', onPointerEnter)
+        card.removeEventListener('pointerleave', onPointerLeave)
       })
     })
   },

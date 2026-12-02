@@ -57,6 +57,8 @@
 </template>
 
 <script setup lang="ts">
+import { Sparkles } from 'lucide-vue-next'
+
 const emit = defineEmits<{
   complete: []
 }>()
@@ -103,17 +105,6 @@ const updateProgress = (timestamp: number) => {
 }
 
 onMounted(() => {
-  if (
-    window.matchMedia(
-      '(prefers-reduced-motion: reduce), (hover: none), (pointer: coarse)'
-    ).matches
-  ) {
-    progress.value = 100
-    visible.value = false
-    emit('complete')
-    return
-  }
-
   animationFrame = requestAnimationFrame(updateProgress)
 })
 
