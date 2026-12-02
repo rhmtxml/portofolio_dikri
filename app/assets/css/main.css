@@ -33,7 +33,7 @@ html.theme-light {
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   width: 100%;
   overflow-x: clip;
 }
@@ -314,11 +314,11 @@ button:focus-visible {
 .wm-reveal {
   opacity: 1;
   transform: translateY(0);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition: opacity 1.05s cubic-bezier(0.4, 0, 0.2, 1), transform 1.05s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .wm-reveal.is-visible {
-  animation: wm-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: wm-fade-up 1.1s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 
 .wm-title-word {
@@ -327,21 +327,64 @@ button:focus-visible {
 }
 
 .wm-page-ready .wm-hero__intro > * {
-  animation: wm-fade-up 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: wm-fade-up 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .wm-page-ready .wm-hero__intro > :nth-child(1) { animation-delay: 0.04s; }
-.wm-page-ready .wm-hero__intro > :nth-child(2) { animation-delay: 0.12s; }
-.wm-page-ready .wm-hero__intro > :nth-child(3) { animation-delay: 0.2s; }
-.wm-page-ready .wm-hero__intro > :nth-child(4) { animation-delay: 0.28s; }
-.wm-page-ready .wm-hero__intro > :nth-child(5) { animation-delay: 0.36s; }
-.wm-page-ready .wm-hero__intro > :nth-child(6) { animation-delay: 0.44s; }
-.wm-page-ready .wm-hero__intro > :nth-child(7) { animation-delay: 0.52s; }
+.wm-page-ready .wm-hero__intro > :nth-child(2) { animation-delay: 0.13s; }
+.wm-page-ready .wm-hero__intro > :nth-child(3) { animation-delay: 0.22s; }
+.wm-page-ready .wm-hero__intro > :nth-child(4) { animation-delay: 0.31s; }
+.wm-page-ready .wm-hero__intro > :nth-child(5) { animation-delay: 0.4s; }
+.wm-page-ready .wm-hero__intro > :nth-child(6) { animation-delay: 0.49s; }
+.wm-page-ready .wm-hero__intro > :nth-child(7) { animation-delay: 0.58s; }
 
 .wm-page-ready .wm-hero__portrait {
   translate: var(--wm-hero-x, 0px) var(--wm-hero-y, 0px);
   transition: translate 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
-  animation: wm-portrait-enter 0.9s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: wm-portrait-enter 1.05s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.wm-hero__sparkle {
+  transform-origin: center;
+  animation: wm-sparkle-drift 5s ease-in-out infinite;
+}
+
+.wm-hero__caret {
+  animation: wm-caret-blink 1.05s steps(2, start) infinite;
+}
+
+.wm-hero__image {
+  will-change: translate;
+}
+
+.wm-hero__equalizer {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 12px;
+}
+
+.wm-hero__equalizer span {
+  width: 2px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--wm-accent);
+  opacity: 0.55;
+  transform: scaleY(0.7);
+  transform-origin: center;
+}
+
+.wm-hero__equalizer.is-playing span {
+  opacity: 1;
+  animation: wm-equalizer-dance 0.72s ease-in-out infinite alternate;
+}
+
+.wm-hero__equalizer.is-playing span:nth-child(2) {
+  animation-delay: -0.42s;
+}
+
+.wm-hero__equalizer.is-playing span:nth-child(3) {
+  animation-delay: -0.18s;
 }
 
 .wm-hero {
@@ -396,8 +439,8 @@ button:focus-visible {
   }
 }
 
-.wm-page-ready .wm-hero__portrait img {
-  animation: wm-portrait-float 5s 1.1s ease-in-out infinite;
+.wm-page-ready .wm-hero__portrait > .wm-hero__image {
+  animation: wm-portrait-float 6.4s 1.1s ease-in-out infinite;
 }
 
 html.wm-theme-changing body * {
@@ -482,7 +525,7 @@ div[id="certificates"] {
 @keyframes wm-fade-up {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -504,21 +547,48 @@ div[id="certificates"] {
 @keyframes wm-portrait-enter {
   from {
     opacity: 0;
-    transform: translateY(24px) scale(0.94) rotate(2deg);
+    scale: 0.94;
+    rotate: 2deg;
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1) rotate(0);
+    scale: 1;
+    rotate: 0;
   }
 }
 
 @keyframes wm-portrait-float {
   0%,
   100% {
-    transform: translateY(0);
+    translate: 0 0;
   }
   50% {
-    transform: translateY(-8px);
+    translate: 0 -7px;
+  }
+}
+
+@keyframes wm-sparkle-drift {
+  0%,
+  100% {
+    transform: rotate(0) scale(1);
+  }
+  50% {
+    transform: rotate(18deg) scale(1.12);
+  }
+}
+
+@keyframes wm-caret-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+@keyframes wm-equalizer-dance {
+  from {
+    transform: scaleY(0.65);
+  }
+  to {
+    transform: scaleY(3.2);
   }
 }
 
@@ -575,7 +645,7 @@ html.wm-language-changing .wm-navbar-control {
 }
 
 .wm-animate-in {
-  animation: wm-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: wm-fade-up 1.05s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 
 html.theme-light [class*="bg-[#050708]"] {
@@ -621,6 +691,9 @@ html.theme-light [class*="border-[#2c3b3e]"] {
   .wm-glow-hover::after,
   .wm-hero::before,
   .wm-ambient-particle,
+  .wm-hero__sparkle,
+  .wm-hero__caret,
+  .wm-hero__equalizer span,
   .wm-page-ready .wm-hero__intro > *,
   .wm-page-ready .wm-hero__portrait,
   .wm-page-ready .wm-hero__portrait img,
@@ -636,6 +709,10 @@ html.theme-light [class*="border-[#2c3b3e]"] {
 
   .wm-reveal.is-visible {
     animation: none !important;
+  }
+
+  .wm-hero__image {
+    will-change: auto;
   }
 
   html.wm-language-changing main,

@@ -5,7 +5,7 @@
         <!-- BAGIAN KIRI: Teks Intro & CTA -->
         <div class="wm-hero__intro lg:col-span-7 space-y-4 sm:space-y-5 text-left">
           <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full wm-surface text-[11px] font-bold tracking-[0.14em] wm-accent-text uppercase max-w-full">
-            <Sparkles class="w-3.5 h-3.5 shrink-0" />
+            <Sparkles class="wm-hero__sparkle w-3.5 h-3.5 shrink-0" />
             <span class="truncate">{{ lang === 'en' && taglineEn ? taglineEn : tagline }}</span>
           </div>
 
@@ -17,9 +17,9 @@
             {{ lang === 'en' && owner.classAndMajorEn ? owner.classAndMajorEn : owner.classAndMajor }}
           </p>
 
-          <div class="min-h-[2rem] flex items-center gap-2 text-base sm:text-2xl font-semibold wm-accent-text">
+          <div class="wm-hero__role min-h-[2rem] flex items-center gap-2 text-base sm:text-2xl font-semibold wm-accent-text">
             <span>{{ typedRole }}</span>
-            <span class="inline-block w-0.5 h-5 sm:h-6 bg-[var(--wm-accent)] animate-pulse shrink-0" />
+            <span class="wm-hero__caret inline-block w-0.5 h-5 sm:h-6 bg-[var(--wm-accent)] shrink-0" />
           </div>
 
           <p class="text-sm sm:text-base wm-text-muted max-w-2xl leading-relaxed">
@@ -61,13 +61,13 @@
 
         <!-- BAGIAN KANAN: Card Foto & Mini Player 1 Lagu di Bagian Bawah -->
         <div class="lg:col-span-5 w-full">
-          <div class="relative w-full aspect-[4/5] rounded-[32px] overflow-hidden border border-[#2c3b3e]/60 shadow-2xl group bg-[#111517]">
+          <div class="wm-hero__portrait wm-glow-hover relative w-full aspect-[4/5] rounded-[32px] overflow-hidden border border-[#2c3b3e]/60 shadow-2xl group bg-[#111517]">
             <!-- Foto Utama -->
             <img
               :src="owner.avatarUrl || '/images/hero-photo.jpg'"
               :alt="owner.fullName || owner.name"
               loading="eager"
-              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              class="wm-hero__image w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
 
             <!-- Gradasi overlay agar teks & kontrol tetap jelas terbaca -->
@@ -103,9 +103,18 @@
                     <span class="text-[10px] uppercase tracking-wider text-[#45d6c6] font-bold truncate">
                       {{ lang === 'en' ? 'favorite song' : 'Lagu favorit' }}
                     </span>
-                    <span class="text-[10px] font-mono text-[#a2aaa8] shrink-0">
-                      {{ formatTime(currentTime) }} / {{ formatTime(duration) }}
-                    </span>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <span
+                        class="wm-hero__equalizer"
+                        :class="{ 'is-playing': isPlaying }"
+                        aria-hidden="true"
+                      >
+                        <span v-for="bar in 3" :key="bar" />
+                      </span>
+                      <span class="text-[10px] font-mono text-[#a2aaa8]">
+                        {{ formatTime(currentTime) }} / {{ formatTime(duration) }}
+                      </span>
+                    </div>
                   </div>
 
                   <p class="text-xs font-bold text-[#f4f4f4] truncate">
@@ -272,6 +281,7 @@ const activeRoles = computed(() =>
 )
 
 const typedRole = ref('')
+let motionPreference: MediaQueryList | undefined
 let roleIndex = 0
 let charIndex = 0
 let deleting = false
@@ -301,20 +311,31 @@ const tickTyping = () => {
   typingTimer = setTimeout(tickTyping, deleting ? 45 : 85)
 }
 
-watch(lang, () => {
+const restartTyping = () => {
   if (typingTimer) clearTimeout(typingTimer)
+  roleIndex = 0
   charIndex = 0
   deleting = false
+  const firstRole = activeRoles.value[0] ?? ''
+  if (motionPreference?.matches) {
+    typedRole.value = firstRole
+    return
+  }
   typedRole.value = ''
   tickTyping()
-})
+}
 
 onMounted(() => {
-  tickTyping()
+  motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
+  motionPreference.addEventListener('change', restartTyping)
+  restartTyping()
 })
+
+watch([lang, activeRoles], restartTyping)
 
 onBeforeUnmount(() => {
   if (typingTimer) clearTimeout(typingTimer)
+  motionPreference?.removeEventListener('change', restartTyping)
   audioRef.value?.pause()
 })
 </script>

@@ -375,8 +375,8 @@ watch(
       let hoverAnimation: ReturnType<typeof animate> | undefined
       entranceAnimation = animate(
         card,
-        { opacity: [0, 1], filter: ['blur(6px)', 'blur(0px)'] },
-        { duration: 0.58, delay: Math.min(index % 4, 3) * 0.06, ease: [0.22, 1, 0.36, 1] }
+        { opacity: [0, 1] },
+        { duration: 1.1, delay: Math.min(index % 4, 3) * 0.1, ease: [0.4, 0, 0.2, 1] }
       )
 
       const onPointerEnter = (event: PointerEvent) => {
@@ -385,7 +385,7 @@ watch(
         hoverAnimation = animate(
           card,
           { boxShadow: '0 20px 42px -14px rgba(25, 185, 172, 0.42)', filter: 'saturate(1.08)' },
-          { duration: 0.22, ease: 'easeOut' }
+          { duration: 0.34, ease: 'easeOut' }
         )
       }
       const onPointerLeave = (event: PointerEvent) => {
@@ -394,7 +394,7 @@ watch(
         hoverAnimation = animate(
           card,
           { boxShadow: '0 0px 0px rgba(25, 185, 172, 0)', filter: 'saturate(1)' },
-          { duration: 0.22, ease: 'easeOut' }
+          { duration: 0.34, ease: 'easeOut' }
         )
       }
 

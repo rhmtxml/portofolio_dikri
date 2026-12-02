@@ -39,9 +39,13 @@ gsap.registerPlugin(ScrollTrigger)
 
 const pageReady = ref(false)
 const lenisOptions = {
-  anchors: true,
-  lerp: 0.1,
-  smoothWheel: true
+  anchors: {
+    duration: 1.35,
+    easing: (progress: number) => 1 - Math.pow(1 - progress, 3)
+  },
+  lerp: 0.075,
+  smoothWheel: true,
+  wheelMultiplier: 0.85
 }
 const { lang } = useSitePreferences()
 const { observeReveals, attachPointerMotion } = useWildMotion()
@@ -95,16 +99,16 @@ const setupScrollAnimations = () => {
 
       gsap.fromTo(
         heading.querySelectorAll('.wm-title-word'),
-        { y: 18, opacity: 0 },
+        { y: 14, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.5,
-          stagger: 0.065,
-          ease: 'power3.out',
+          duration: 1.1,
+          stagger: 0.1,
+          ease: 'power2.out',
           scrollTrigger: {
             trigger: heading,
-            start: 'top 86%',
+            start: 'top 78%',
             once: true
           }
         }
@@ -120,11 +124,11 @@ const setupScrollAnimations = () => {
       (element) => {
         entranceAnimation = animate(
           element,
-          { opacity: [0, 1], filter: ['blur(6px)', 'blur(0px)'] },
-          { duration: 0.58, delay: Math.min(index % 4, 3) * 0.06, ease: [0.22, 1, 0.36, 1] }
+          { opacity: [0, 1] },
+          { duration: 1.1, delay: Math.min(index % 4, 3) * 0.1, ease: [0.4, 0, 0.2, 1] }
         )
       },
-      { amount: 0.12, margin: '0px 0px -24px 0px' }
+      { amount: 0.2, margin: '0px 0px -48px 0px' }
     )
     const onPointerEnter = (event: PointerEvent) => {
       if (event.pointerType === 'touch') return
@@ -132,7 +136,7 @@ const setupScrollAnimations = () => {
       hoverAnimation = animate(
         card,
         { boxShadow: '0 20px 42px -14px rgba(25, 185, 172, 0.42)', filter: 'saturate(1.08)' },
-        { duration: 0.22, ease: 'easeOut' }
+        { duration: 0.34, ease: 'easeOut' }
       )
     }
     const onPointerLeave = (event: PointerEvent) => {
@@ -141,7 +145,7 @@ const setupScrollAnimations = () => {
       hoverAnimation = animate(
         card,
         { boxShadow: '0 0px 0px rgba(25, 185, 172, 0)', filter: 'saturate(1)' },
-        { duration: 0.22, ease: 'easeOut' }
+        { duration: 0.34, ease: 'easeOut' }
       )
     }
 
