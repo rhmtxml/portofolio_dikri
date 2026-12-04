@@ -155,6 +155,7 @@ const setupScrollAnimations = () => {
       stopObserving()
       entranceAnimation?.stop()
       hoverAnimation?.stop()
+      card.style.removeProperty('opacity')
       card.removeEventListener('pointerenter', onPointerEnter)
       card.removeEventListener('pointerleave', onPointerLeave)
     })

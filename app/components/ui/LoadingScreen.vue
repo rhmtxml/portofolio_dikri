@@ -8,8 +8,6 @@
       :aria-label="copy.loadingLabel"
     >
       <div class="wm-loader__content">
-        
-
         <div class="wm-loader__scene" aria-hidden="true">
           <div class="wm-loader__track">
             <div class="wm-loader__bar">
@@ -58,12 +56,14 @@
 
 <script setup lang="ts">
 import { Sparkles } from 'lucide-vue-next'
+import { useLenis } from 'lenis/vue'
 
 const emit = defineEmits<{
   complete: []
 }>()
 
 const { lang } = useSitePreferences()
+const lenis = useLenis()
 const visible = ref(true)
 const progress = ref(0)
 const copy = computed(() =>
@@ -87,6 +87,21 @@ let startedAt: number | undefined
 let animationFrame: number | undefined
 let hideTimer: ReturnType<typeof setTimeout> | undefined
 
+const scrollToTop = () => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  if (lenis.value) {
+    lenis.value.scrollTo(0, {
+      duration: reduceMotion ? 0 : 1,
+      easing: (value) => 1 - Math.pow(1 - value, 3),
+      immediate: reduceMotion
+    })
+    return
+  }
+
+  window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })
+}
+
 const updateProgress = (timestamp: number) => {
   if (startedAt === undefined) startedAt = timestamp
   const ratio = Math.min((timestamp - startedAt) / duration, 1)
@@ -98,10 +113,11 @@ const updateProgress = (timestamp: number) => {
   }
 
   progress.value = 100
+  scrollToTop()
   emit('complete')
   hideTimer = setTimeout(() => {
     visible.value = false
-  }, 150)
+  }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 100 : 1000)
 }
 
 onMounted(() => {
@@ -182,9 +198,8 @@ onBeforeUnmount(() => {
 }
 
 .wm-loader__hint {
-  color: var(--wm-muted);
-  font-size: 0.72rem;
   margin-top: 0.85rem;
+  font-size: 0.72rem;
 }
 
 .wm-loader__scene {

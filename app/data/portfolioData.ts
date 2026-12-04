@@ -117,6 +117,7 @@ export const portfolioData = {
     futureGoal: 'Berkarya sebagai atlet di bidang olahraga dan membangun perusahaan sendiri',
     futureGoalEn: 'Compete as an athlete in sports and build my own company',
     avatarUrl: '/images/dikri.jpg',
+    heroAvatarUrl: '/images/dikri-cutout.png',
     cvUrl: ''
   },
   contact: {
